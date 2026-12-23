@@ -4,9 +4,22 @@ import { motion } from "framer-motion";
 import { useFlash } from "./FlashProvider";
 import projectsData from "../../content/projects.json";
 
+type Project = {
+  title: string;
+  description: string;
+  tech: string[];
+  link: string;
+  linkLabel?: string;               // defaults to "View repo"
+  image: string;
+  role?: string;                    // e.g. "Solo project"
+  demo?: string;                    // adds a LIVE DEMO button
+  imageFit?: "cover" | "contain";   // "contain" shows logos/thumbnails whole
+};
+
+const projects = projectsData as Project[];
+
 const TECH_ROTATIONS: Record<string, number> = {
   Python: -3,
-  "Scikit-Learn": 2,
   Pandas: -1,
   TypeScript: 3,
   React: -2,
@@ -15,169 +28,172 @@ const TECH_ROTATIONS: Record<string, number> = {
   JavaScript: 2,
 };
 
-const PLACEHOLDER = { title: "Coming Soon", isPlaceholder: true as const };
+const PANEL_CLIP = 'polygon(5% 0, 100% 0, 95% 100%, 0 100%)';
+const BUTTON_CLIP = 'polygon(10% 0, 100% 0, 90% 100%, 0 100%)';
 
-const allProjects = [
-  ...projectsData.map(p => ({ ...p, isPlaceholder: false as const })),
-  ...Array(5).fill(null).map(() => ({ ...PLACEHOLDER })),
-];
-
-export default function Projects({ direction = "bottom-left" }: { direction?: string }) {
+// ── Action button: accent parallelogram with a black (or accent) face ─────────
+function ActionLink({ href, label, solid }: { href: string; label: string; solid?: boolean }) {
   const { triggerFlash } = useFlash();
+  return (
+    <motion.a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={triggerFlash}
+      whileHover={{ x: -3, scale: 1.04 }}
+      whileTap={{ scale: 0.95 }}
+      className="inline-block"
+      style={{ background: 'var(--red)', clipPath: BUTTON_CLIP, padding: '3px' }}
+    >
+      <span
+        className="block"
+        style={{
+          background: solid ? 'var(--red)' : '#000',
+          color: solid ? 'var(--on-red)' : '#FFF',
+          clipPath: BUTTON_CLIP,
+          padding: '8px 34px',
+          fontFamily: 'var(--font-oswald)',
+          fontWeight: 700,
+          fontSize: '15px',
+          letterSpacing: '3px',
+          textTransform: 'uppercase',
+          whiteSpace: 'nowrap',
+        }}
+      >
+        {label}
+      </span>
+    </motion.a>
+  );
+}
 
-  const getInitial = () => {
-    switch (direction) {
-      case "bottom-left": return { opacity: 0, x: -80, y: 80 };
-      case "center":      return { opacity: 0, scale: 0.2 };
-      case "top-right":   return { opacity: 0, x: 80, y: -80 };
-      default:            return { opacity: 0, y: 50 };
-    }
-  };
+// ── One full-width panel. Image and text swap sides on every other project. ───
+function ProjectPanel({ project, index }: { project: Project; index: number }) {
+  const flipped = index % 2 === 1;
+  // Slanted inner edge of the image, facing the text (md and up)
+  const imageClip = flipped
+    ? 'md:[clip-path:polygon(9%_0,100%_0,100%_100%,0_100%)]'
+    : 'md:[clip-path:polygon(0_0,100%_0,91%_100%,0_100%)]';
 
   return (
-    <div className="w-full px-6 sm:px-10 relative z-10 mt-4 pb-4">
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {allProjects.map((project, index) => (
-          <motion.div
-            key={index}
-            initial={getInitial()}
-            animate={{ opacity: project.isPlaceholder ? 0.6 : 1, x: 0, y: 0, scale: 1 }}
-            transition={{ duration: 0.5, delay: index * 0.08, type: "spring", stiffness: 100, damping: 15 }}
-            whileHover={!project.isPlaceholder ? {
-              scale: 1.02,
-              boxShadow: "0px 20px 40px color-mix(in srgb, var(--red) 35%, transparent)"
-            } : {}}
-            className="group relative overflow-hidden flex flex-col"
-            style={{
-              backgroundColor: 'var(--black)',
-              border: '4px solid var(--red)',
-              clipPath: 'polygon(5% 0, 100% 0, 95% 100%, 0 100%)',
-            }}
-          >
-            {/* Header area */}
-            {!project.isPlaceholder && 'image' in project && project.image ? (
-              <div className="w-full h-40 overflow-hidden relative border-b-4 border-[var(--red)]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className={`w-full h-full object-center group-hover:scale-105 transition-transform duration-700 ease-out ${
-                    'imageFit' in project && project.imageFit === "contain" ? "object-contain p-3" : "object-cover"
-                  }`}
-                />
-                <div className="absolute inset-0 bg-[var(--red)] opacity-20 mix-blend-multiply group-hover:opacity-0 transition-opacity duration-500" />
-              </div>
-            ) : (
-              <div className="w-full h-40 border-b-4 border-[var(--red)] flex items-center justify-center"
-                style={{ background: 'color-mix(in srgb, var(--red) 4%, #000)' }}>
-                <span style={{
-                  fontFamily: 'var(--font-bebas-neue)',
-                  fontSize: '80px',
-                  color: 'var(--red)',
-                  opacity: 0.2,
+    <motion.article
+      initial={{ opacity: 0, x: flipped ? 120 : -120 }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={{ delay: index * 0.12, type: "spring", stiffness: 120, damping: 16 }}
+      className="group relative"
+    >
+      {/* White cut-paper offset — kicks further out on hover */}
+      <div
+        aria-hidden
+        className="absolute inset-0 translate-x-[6px] translate-y-[6px] group-hover:translate-x-[11px] group-hover:translate-y-[11px] transition-transform duration-150"
+        style={{ background: '#FFF', clipPath: PANEL_CLIP }}
+      />
+
+      {/* Accent edge, then the black face inset inside it */}
+      <div className="relative p-1" style={{ background: 'var(--red)', clipPath: PANEL_CLIP }}>
+        <div
+          className={`flex flex-col ${flipped ? 'md:flex-row-reverse' : 'md:flex-row'} md:min-h-[340px]`}
+          style={{ background: '#000', clipPath: PANEL_CLIP }}
+        >
+          {/* Image: accent wedge behind, picture cut slightly narrower */}
+          <div className={`relative shrink-0 h-48 sm:h-64 md:h-auto md:w-[46%] bg-[var(--red)] ${imageClip}`}>
+            <div
+              className={`absolute inset-0 bottom-1 md:bottom-0 overflow-hidden bg-black ${imageClip} ${
+                flipped ? 'md:left-[6px]' : 'md:right-[6px]'
+              }`}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={project.image}
+                alt=""
+                className={`absolute inset-0 w-full h-full ${
+                  project.imageFit === "contain" ? 'object-contain px-[10%] py-6' : 'object-cover'
+                }`}
+              />
+            </div>
+          </div>
+
+          {/* Text */}
+          <div className={`flex flex-col justify-center items-start gap-4 flex-1 min-w-0 py-7 px-[9%] md:py-9 ${
+            flipped ? 'md:pl-[8%] md:pr-[4%]' : 'md:pl-[3%] md:pr-[8%]'
+          }`}>
+            <div className="flex items-center gap-4">
+              <span
+                aria-hidden
+                style={{
+                  fontFamily: 'var(--font-bangers)',
+                  fontSize: '46px',
                   lineHeight: 1,
-                }}>?</span>
-              </div>
-            )}
-
-            {/* Body */}
-            <div className="relative z-10 p-5 flex flex-col flex-grow items-center text-center">
-              <h3 style={{
-                fontFamily: 'var(--font-oswald)',
-                fontWeight: 800,
-                fontSize: '18px',
-                color: '#FFFFFF',
-                textTransform: 'uppercase',
-                letterSpacing: '2px',
-                textShadow: '2px 2px 0px var(--red)',
-                marginBottom: '10px',
-              }}>
-                {project.title}
-              </h3>
-
-              {!project.isPlaceholder && 'description' in project ? (
-                <>
-                  <p className="text-sm text-gray-300 mb-5 leading-relaxed"
-                    style={{ fontFamily: 'var(--font-rajdhani)', fontWeight: 500 }}>
-                    {project.description}
-                  </p>
-
-                  {'tech' in project && project.tech && (
-                    <div className="flex flex-wrap justify-center gap-2 mb-5">
-                      {project.tech.map((tech, ti) => {
-                        const rot = TECH_ROTATIONS[tech] ?? ((ti % 2 === 0 ? -1 : 1) * ((ti % 3) + 1));
-                        return (
-                          <div key={tech} style={{
-                            background: '#000',
-                            border: '2px solid var(--red)',
-                            transform: `rotate(${rot}deg)`,
-                            padding: '3px 8px',
-                            display: 'inline-block',
-                          }}>
-                            <span style={{
-                              fontFamily: 'var(--font-oswald)',
-                              fontWeight: 600,
-                              fontSize: '10px',
-                              color: '#FFF',
-                              textTransform: 'uppercase',
-                              letterSpacing: '1.5px',
-                              display: 'block',
-                              transform: `rotate(${-rot}deg)`,
-                            }}>
-                              {tech}
-                            </span>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  )}
-
-                  {'link' in project && project.link && (
-                    <div className="mt-auto">
-                      <motion.a
-                        href={project.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() => triggerFlash()}
-                        whileHover={{ x: -3, scale: 1.04 }}
-                        whileTap={{ scale: 0.95 }}
-                        className="relative group/btn inline-block"
-                        style={{
-                          background: '#000',
-                          border: '3px solid var(--red)',
-                          clipPath: 'polygon(10% 0, 100% 0, 90% 100%, 0 100%)',
-                          padding: '8px 36px',
-                          boxShadow: '4px 4px 0px var(--red)',
-                        }}
-                      >
-                        <span style={{
-                          fontFamily: 'var(--font-oswald)',
-                          fontWeight: 700,
-                          fontSize: '14px',
-                          color: '#FFF',
-                          textTransform: 'uppercase',
-                          letterSpacing: '3px',
-                          textShadow: '2px 2px 0px var(--red)',
-                          display: 'block',
-                          whiteSpace: 'nowrap',
-                        }}>
-                          VIEW REPO
-                        </span>
-                        <div className="absolute inset-0 bg-[var(--red)] opacity-0 group-hover/btn:opacity-10 transition-opacity" />
-                      </motion.a>
-                    </div>
-                  )}
-                </>
-              ) : (
-                <p className="text-xs text-gray-600 mt-1"
-                  style={{ fontFamily: 'var(--font-rajdhani)', fontWeight: 500, letterSpacing: '2px', textTransform: 'uppercase' }}>
-                  More to come...
-                </p>
+                  color: 'var(--red)',
+                  transform: 'rotate(-6deg)',
+                  display: 'inline-block',
+                }}
+              >
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              {project.role && (
+                <span style={{ fontFamily: 'var(--font-marker)', fontSize: '15px', color: '#FFF' }}>
+                  {project.role}
+                </span>
               )}
             </div>
-          </motion.div>
-        ))}
+
+            <h2
+              className="text-[24px] md:text-[30px]"
+              style={{
+                fontFamily: 'var(--font-oswald)',
+                fontWeight: 700,
+                lineHeight: 1.2,
+                color: '#FFF',
+                textTransform: 'uppercase',
+                letterSpacing: '1px',
+                textShadow: '2px 2px 0px var(--red)',
+              }}
+            >
+              {project.title}
+            </h2>
+
+            <p style={{ fontFamily: 'var(--font-rajdhani)', fontWeight: 500, fontSize: '18px', lineHeight: 1.45, color: '#FFF' }}>
+              {project.description}
+            </p>
+
+            <div className="flex flex-wrap gap-2">
+              {project.tech.map((tech, i) => (
+                <span
+                  key={tech}
+                  style={{
+                    border: '2px solid var(--red)',
+                    transform: `rotate(${TECH_ROTATIONS[tech] ?? (i % 2 ? 1 : -1) * ((i % 3) + 1)}deg)`,
+                    padding: '3px 9px',
+                    fontFamily: 'var(--font-oswald)',
+                    fontWeight: 700,
+                    fontSize: '12px',
+                    letterSpacing: '1.5px',
+                    textTransform: 'uppercase',
+                    color: '#FFF',
+                  }}
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap gap-3 mt-1">
+              {project.demo && <ActionLink href={project.demo} label="Live demo" solid />}
+              <ActionLink href={project.link} label={project.linkLabel ?? "View repo"} />
+            </div>
+          </div>
+        </div>
       </div>
+    </motion.article>
+  );
+}
+
+export default function Projects() {
+  return (
+    <div className="w-full max-w-6xl mx-auto px-5 sm:px-10 relative z-10 mt-4 pb-6 flex flex-col gap-10 md:gap-12">
+      {projects.map((project, i) => (
+        <ProjectPanel key={project.title} project={project} index={i} />
+      ))}
     </div>
   );
 }

@@ -24,7 +24,7 @@ export default function SectionPanel({ section, onBack }: { section: SectionType
 
   const renderContent = () => {
     switch (section) {
-      case "projects": return <Projects direction="bottom-left" />;
+      case "projects": return <Projects />;
       case "experience": return <Experience direction="bottom-left" />;
       case "about": return <About direction="top-right" />;
       default: return null;

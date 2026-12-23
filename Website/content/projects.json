@@ -1,24 +1,38 @@
 [
   {
     "title": "March Madness Predictor",
-    "description": "A machine learning model that predicts NCAA tournament outcomes.",
-    "tech": ["Python", "Scikit-Learn", "Pandas"],
+    "role": "Team of four · I did the data cleaning and display",
+    "description": "Predicts the full 68-team NCAA tournament bracket for 2026 from data going back to 2008. It compares two models we wrote from scratch, a decision tree and gradient-boosted trees, then draws each predicted bracket.",
+    "tech": ["Python", "NumPy", "Pandas", "Pygame"],
     "link": "https://github.com/Charlie-Neale/march-madness-predictor",
-    "image": "https://opengraph.githubassets.com/1/Charlie-Neale/march-madness-predictor"
+    "image": "/projects/march-madness.svg",
+    "imageFit": "contain"
+  },
+  {
+    "title": "Family Feud",
+    "role": "Team of five · I built the guess input",
+    "description": "A desktop version of the game show, built with Clean Architecture. The host types in each guess, and the game checks it against the board and awards the points. Questions and teams are stored in MongoDB.",
+    "tech": ["Java", "Swing", "MongoDB", "Maven"],
+    "link": "https://github.com/Charlie-Neale/CSC207-Team-Project",
+    "image": "/projects/family-feud.png",
+    "imageFit": "contain"
   },
   {
     "title": "SN Ia Peculiar Velocity Anomaly Detector",
+    "role": "Solo project",
     "description": "Flags Type Ia supernovae from the Fink ZTF stream whose host-galaxy redshift disagrees with the standard-candle redshift by more than 1000 km/s.",
     "tech": ["Python", "Astropy", "Pandas", "Streamlit", "Plotly"],
     "link": "https://github.com/Charlie-Neale/Rubin-redshift-anomalie-detector",
     "image": "/projects/rubin-redshift.png"
   },
   {
-    "title": "Family Feud",
-    "description": "A desktop version of the game show, built in a team of five with Clean Architecture. I built the guess input, which checks each answer against the board.",
-    "tech": ["Java", "Swing", "MongoDB", "Maven"],
-    "link": "https://github.com/Charlie-Neale/CSC207-Team-Project",
-    "image": "/projects/family-feud.png",
+    "title": "Student Taskmaster",
+    "role": "I planned, filmed, edited and hosted it",
+    "description": "Fellow university students and I recreated the hit show Taskmaster on a student budget. I spent many months planning, filming and editing it, and hosted the live show. The result is a full 74-minute episode. Fan-made and unofficial.",
+    "tech": ["Planning", "Filming", "Editing", "Hosting"],
+    "link": "https://www.youtube.com/watch?v=HZWCuNu-VcM",
+    "linkLabel": "Watch video",
+    "image": "/projects/taskmaster.jpg",
     "imageFit": "contain"
   }
 ]

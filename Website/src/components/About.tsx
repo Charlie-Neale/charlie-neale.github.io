@@ -27,7 +27,21 @@ const PHOTO_CLIP = 'polygon(8% 0, 100% 0, 92% 100%, 0 100%)';
 const CHIP_CLIP = 'polygon(10% 0, 100% 0, 90% 100%, 0 100%)';
 
 const SKILLS = [
-  'Python', 'NumPy', 'Pandas', 'Streamlit', 'Plotly', 'TypeScript', 'Next.js', 'Git', 'Linux',
+  { label: 'Languages', items: ['Python', 'TypeScript/JavaScript', 'Java', 'SQL', 'R'] },
+  {
+    label: 'Tools',
+    items: [
+      'Git', 'GitHub Actions', 'REST APIs', 'Kafka', 'pandas', 'React', 'Next.js',
+      'Tailwind CSS', 'Streamlit', 'Plotly', 'Claude Code',
+    ],
+  },
+  {
+    label: 'Practices',
+    items: [
+      'ETL Pipelines', 'CI/CD', 'System Reliability', 'AI-Assisted Coding',
+      'Unit Testing', 'Code Review', 'UI Design',
+    ],
+  },
 ];
 
 type InfoRowProps = {
@@ -148,8 +162,9 @@ export default function About({ direction = "top-right" }: { direction?: string 
           }}
         />
 
-        {/* Content */}
-        <div className="relative z-10 px-8 sm:px-14 py-12 sm:py-16 flex flex-col gap-8">
+        {/* Content — the jagged edge is cut in %, so a taller card (phones) needs
+            more bottom padding to keep the last row clear of it */}
+        <div className="relative z-10 px-8 sm:px-14 pt-12 sm:pt-16 pb-60 sm:pb-28 flex flex-col gap-8">
 
           {/* Top row: photo + name + description */}
           <div className="flex flex-col sm:flex-row gap-8 sm:gap-10 items-center justify-center">
@@ -198,7 +213,7 @@ export default function About({ direction = "top-right" }: { direction?: string 
                   textAlign: 'center',
                 }}
               >
-                Hi, I am an undergraduate at the University of Toronto studying Computer Science with a Focus on Leadership and Astrophysics. I love all things tech and space and when I'm not at my computer you can find me on stage performing Shakespeare, musicals or jazz trumpet.
+                Hi, I am an undergraduate at the University of Toronto studying Computer Science with a Focus on Leadership and Astrophysics. I love all things tech and space and when I'm not at my computer you can find me on stage hosting game shows, throwing a frisbee or playing jazz trumpet.
               </p>
             </div>
 
@@ -214,53 +229,6 @@ export default function About({ direction = "top-right" }: { direction?: string 
               boxShadow: '3px 3px 0px #000',
             }}
           />
-
-          {/* Skills */}
-          <div className="flex flex-col gap-4 items-center">
-            <h3
-              style={{
-                fontFamily: 'var(--font-oswald)',
-                fontWeight: 700,
-                fontSize: '28px',
-                color: 'var(--red)',
-                textTransform: 'uppercase',
-                letterSpacing: '4px',
-                textShadow: '3px 3px 0px #000',
-                transform: 'skewX(-8deg)',
-                margin: 0,
-                textAlign: 'center',
-              }}
-            >
-              Skills
-            </h3>
-            <div className="flex flex-wrap gap-3 justify-center">
-              {SKILLS.map((skill, i) => {
-                const dark = i % 2 === 0;
-                return (
-                  <span
-                    key={skill}
-                    style={{
-                      fontFamily: 'var(--font-oswald)',
-                      fontWeight: 700,
-                      fontSize: '14px',
-                      color: dark ? '#FFFFFF' : '#000000',
-                      background: dark ? '#000000' : '#FFFFFF',
-                      border: '2px solid var(--red)',
-                      textTransform: 'uppercase',
-                      letterSpacing: '2px',
-                      padding: '6px 16px',
-                      clipPath: CHIP_CLIP,
-                      transform: `rotate(${((i % 3) - 1) * 1.2}deg) skewX(-6deg)`,
-                      textShadow: dark ? '2px 2px 0px var(--red)' : 'none',
-                      display: 'inline-block',
-                    }}
-                  >
-                    {skill}
-                  </span>
-                );
-              })}
-            </div>
-          </div>
 
           {/* Contact Me */}
           <div className="flex flex-col gap-4 sm:gap-5 items-center">
@@ -313,6 +281,68 @@ export default function About({ direction = "top-right" }: { direction?: string 
               rotate={-1.2}
               onClickFlash={triggerFlash}
             />
+          </div>
+
+          {/* Skills */}
+          <div className="flex flex-col gap-4 items-center">
+            <h3
+              style={{
+                fontFamily: 'var(--font-oswald)',
+                fontWeight: 700,
+                fontSize: '28px',
+                color: 'var(--red)',
+                textTransform: 'uppercase',
+                letterSpacing: '4px',
+                textShadow: '3px 3px 0px #000',
+                transform: 'skewX(-8deg)',
+                margin: 0,
+                textAlign: 'center',
+              }}
+            >
+              Skills
+            </h3>
+            {SKILLS.map(({ label, items }) => (
+            <div key={label} className="flex flex-col gap-3 items-center w-full max-w-3xl">
+            <h4
+              style={{
+                fontFamily: 'var(--font-marker)',
+                fontSize: '20px',
+                color: '#FFFFFF',
+                transform: 'rotate(-1.5deg)',
+                margin: 0,
+              }}
+            >
+              {label}
+            </h4>
+            <div className="flex flex-wrap gap-3 justify-center">
+              {items.map((skill, i) => {
+                const dark = i % 2 === 0;
+                return (
+                  <span
+                    key={skill}
+                    style={{
+                      fontFamily: 'var(--font-oswald)',
+                      fontWeight: 700,
+                      fontSize: '14px',
+                      color: dark ? '#FFFFFF' : '#000000',
+                      background: dark ? '#000000' : '#FFFFFF',
+                      border: '2px solid var(--red)',
+                      textTransform: 'uppercase',
+                      letterSpacing: '2px',
+                      padding: '6px 16px',
+                      clipPath: CHIP_CLIP,
+                      transform: `rotate(${((i % 3) - 1) * 1.2}deg) skewX(-6deg)`,
+                      textShadow: dark ? '2px 2px 0px var(--red)' : 'none',
+                      display: 'inline-block',
+                    }}
+                  >
+                    {skill}
+                  </span>
+                );
+              })}
+            </div>
+            </div>
+            ))}
           </div>
 
         </div>

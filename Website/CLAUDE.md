@@ -63,16 +63,16 @@ The git repo root is one level up; the app lives in `Website/` (run npm commands
 - **`streetArt.ts`** — pure canvas helpers (`tracePolygon`, `fillSlab`), the `PALETTE` mirror of the CSS tokens, `VICTORY_BOLT`, and the hand-placed slab point arrays.
 - **`LetterLabel.tsx`** — per-letter chaos primitive. Each letter gets its own rotation (-15° to +15°), skew, color, background, border. Configs are named `<WORD>_<SIZE>`; sizes: `NAV` (home nodes), `PANEL` (section titles), `MEDIUM` (`CHARLIE_MEDIUM` + `NEALE_MEDIUM` in About). **Every prominent heading uses this — never replace with plain text.**
 - **`SectionPanel.tsx`** — full-screen scrollable wrapper for Projects/Experience/About. Skewed accent Back button at top-left, chaos title at top-right (below `md` it drops under the button at 0.6 scale, sized so EXPERIENCE fits a 360px screen; re-check if you add a longer title). The page itself never scrolls (`overflow: hidden`); this panel's `.p5-scrollbar` area does, on phones too.
-- **`Projects.tsx`** — project cards from `content/projects.json`: one scrolling column on phones, 3 columns from `md` (768px). Always appends five "Coming Soon" placeholders, however many projects there are (a redesign of this grid is planned).
+- **`Projects.tsx`** — one full-width feature panel per project from `content/projects.json`, in file order. Image and text swap sides on every other panel (`flipped`); below `md` (768px) the image stacks on top. Borders are layered clip-paths (white offset, accent edge, black face) because a CSS border gets cut off along the slants. No "Coming Soon" placeholders, by choice: only real projects are shown.
 - **`Experience.tsx`** — four toggle tabs (WORK / AWARDS / QUALIFICATIONS / EDUCATION) over a card grid that slides left/right with the tab order. 1 column on phones, 2 from `md`. Content is the `DATA` object: `{ title, year?, image?, isPlaceholder? }`. `image` is optional: a real entry without one is a text-only card, and only `isPlaceholder` cards show the "?". An empty category shows four placeholders.
-- **`About.tsx`** — torn-paper card with photo, chaos-letter name, bio, `SKILLS` chips and Contact Me rows (`InfoRow`: email, phone, location, GitHub, LinkedIn). There is no separate Contact section or form.
+- **`About.tsx`** — torn-paper card with photo, chaos-letter name, bio, Contact Me rows (`InfoRow`: email, phone, location, GitHub, LinkedIn), then `SKILLS` chips grouped into Languages / Tools / Practices. There is no separate Contact section or form.
 - **`FlashProvider.tsx`** — React context exposing `useFlash()`. Renders 200ms red overlay (opacity 0.3, `mix-blend-mode: screen`) for the "all-out attack" feel.
 - **`CursorStars.tsx`** — Joker victory-screen sparkle trail: pinched four-point stars (black fill, 1.5px white edge so they read on every surface and theme) spawned every ~22px of cursor travel, popping in fast then shrinking to a point (no fades). One fixed canvas at `z-index: 50`, `pointer-events: none`, mounted in `layout.tsx` so it covers the section panels too. Its rAF loop only runs while sparkles are alive (capped at 60). Off on touch screens and reduced motion. Tune via the constants at the top (spawn spacing, size, life, `ARM_FATNESS`).
 - **`InteractiveDotCanvas.tsx`** — fixed background red dot grid (12px spacing, 2px radius; expands to 5.5px within 120px of cursor). Persistent texture — do not remove.
 
 ## Content
 
-- `content/projects.json` — array of `{ title, description, tech[], link, image }`. `image` is a `/public` path or a full URL (e.g. GitHub's Open Graph image); `link` is the VIEW REPO button. Images are cropped to fill the card; add `"imageFit": "contain"` for logos that must show whole.
+- `content/projects.json` — array of `{ title, description, tech[], link, image, role?, demo?, linkLabel?, imageFit? }`. `role` is the handwritten line ("Solo project", "Team of five · …"); `demo` adds a LIVE DEMO button. `image` is a `/public` path or a full URL (e.g. GitHub's Open Graph image); `link` is the main button, labelled VIEW REPO unless `linkLabel` says otherwise (e.g. "Watch video"). Images are cropped to fill the card; add `"imageFit": "contain"` for logos that must show whole.
 - **Adding a project = edit this JSON only.** No code changes needed; optionally give new tech a tilt in `TECH_ROTATIONS` (`Projects.tsx`).
 - **Adding experience = one line in `DATA`** (`Experience.tsx`), plus an image in `public/` if it has one.
 - Image paths are case-sensitive on the live site (Linux) but not on macOS, so match the filename exactly, including the extension (`school-captain.JPG`). A wrong path doesn't fail the build; check the image shows.
@@ -116,5 +116,5 @@ The git repo root is one level up; the app lives in `Website/` (run npm commands
 
 ## Known gaps
 
-- Some older UI breaks the rules above: the Back button and active Experience tab use white text rather than `var(--on-red)` (they rely on a black shadow in the yellow theme), and project cards have a blurred hover glow. Don't copy these into new work.
+- Some older UI breaks the rules above: the Back button and active Experience tab use white text rather than `var(--on-red)` (they rely on a black shadow in the yellow theme). Don't copy these into new work.
 - `README.md` is still the create-next-app boilerplate.
