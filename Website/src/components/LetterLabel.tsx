@@ -174,23 +174,6 @@ export const NEALE_MEDIUM: LetterCfg[] = [
     rotate: -8,  skewX: 7,  fontSize: 44, padding: '8px 12px', marginLeft: '-3px' },
 ];
 
-export const CHARLES_MEDIUM: LetterCfg[] = [
-  { letter: 'C', bg: '#FFF', color: 'var(--red)', border: 'var(--red)',
-    rotate: -10,            fontSize: 44, padding: '7px 12px' },
-  { letter: 'H', bg: '#000', color: '#FFF', border: 'var(--red)',
-    rotate: 5,   skewX: -4, fontSize: 40, padding: '5px 10px', marginLeft: '-2px' },
-  { letter: 'A', noBox: true, color: '#FFF',
-    rotate: -8,             fontSize: 46, marginLeft: '-3px' },
-  { letter: 'R', bg: 'var(--red)', color: '#FFF',
-    rotate: 12,  skewX: 5,  fontSize: 38, padding: '6px 10px', marginLeft: '-2px' },
-  { letter: 'L', bg: '#FFF', color: '#000', border: '#000', outline: 'var(--red)',
-    rotate: -6,             fontSize: 42, padding: '8px 8px' },
-  { letter: 'E', bg: '#000', color: 'var(--red)', border: 'var(--red)',
-    rotate: 9,              fontSize: 44, padding: '8px 10px', marginLeft: '-2px' },
-  { letter: 'S', noBox: true, color: 'var(--red)',
-    rotate: -13, skewX: 6,  fontSize: 40, marginLeft: '-2px' },
-];
-
 // ── Component ─────────────────────────────────────────────────────────────────
 
 // Keeps boxed letters readable in every accent theme: white-on-accent follows

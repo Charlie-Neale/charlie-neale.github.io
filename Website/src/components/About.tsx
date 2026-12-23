@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { useFlash } from "./FlashProvider";
-import { LetterLabel, CHARLES_MEDIUM, NEALE_MEDIUM } from "./LetterLabel";
+import { LetterLabel, CHARLIE_MEDIUM, NEALE_MEDIUM } from "./LetterLabel";
 
 // Hand-tuned jagged polygons — irregular torn-paper edges.
 // Outer red layer cuts slightly less aggressively than the inner black
@@ -169,7 +169,7 @@ export default function About({ direction = "top-right" }: { direction?: string 
             >
               <img
                   src="/about/Me.jpg"
-                  alt="Charles Neale"
+                  alt="Charlie Neale"
                   className="absolute inset-0 w-full h-full object-cover"
               />
             </div>
@@ -177,9 +177,9 @@ export default function About({ direction = "top-right" }: { direction?: string 
             {/* Name + description */}
             <div className="flex flex-col gap-4 items-center min-w-0">
 
-              {/* CHARLES NEALE — chaos letters */}
+              {/* CHARLIE NEALE — chaos letters */}
               <div className="flex items-center gap-4 flex-wrap justify-center">
-                <LetterLabel letterConfigs={CHARLES_MEDIUM} />
+                <LetterLabel letterConfigs={CHARLIE_MEDIUM} />
                 <LetterLabel letterConfigs={NEALE_MEDIUM} />
               </div>
 

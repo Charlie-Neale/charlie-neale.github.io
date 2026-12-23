@@ -35,7 +35,7 @@ export default function SectionPanel({ section, onBack }: { section: SectionType
     <div className="relative w-full h-full overflow-hidden flex flex-col">
 
       {/* Fixed Header */}
-      <div className="absolute top-0 left-0 w-full z-50 pointer-events-none flex items-start justify-between px-6 sm:px-10 pt-6">
+      <div className="absolute top-0 left-0 w-full z-50 pointer-events-none flex flex-col items-start gap-3 md:flex-row md:justify-between md:gap-0 px-6 sm:px-10 pt-6">
 
         {/* Back Button — P5 parallelogram action button */}
         <motion.button
@@ -71,7 +71,10 @@ export default function SectionPanel({ section, onBack }: { section: SectionType
           <div className="absolute inset-0 bg-white opacity-0 group-hover:opacity-15 transition-opacity" />
         </motion.button>
 
-        {/* Section Title — per-letter chaos treatment */}
+        {/* Section Title — per-letter chaos treatment. Below md it drops under the
+            Back button and scales down so the longest title (EXPERIENCE) fits. The
+            wrapper does the scaling because Framer owns the inner transform. */}
+        <div className="w-max self-end md:self-auto origin-top-right scale-[0.6] md:scale-100">
         <motion.div
           initial={{ opacity: 0, x: 200, y: -40 }}
           animate={{ opacity: 1, x: 0, y: 0 }}
@@ -88,6 +91,7 @@ export default function SectionPanel({ section, onBack }: { section: SectionType
             <LetterLabel letterConfigs={PANEL_CONFIGS[section]} />
           ) : null}
         </motion.div>
+        </div>
 
       </div>
 

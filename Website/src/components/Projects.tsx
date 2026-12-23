@@ -36,7 +36,7 @@ export default function Projects({ direction = "bottom-left" }: { direction?: st
 
   return (
     <div className="w-full px-6 sm:px-10 relative z-10 mt-4 pb-4">
-      <div className="grid grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {allProjects.map((project, index) => (
           <motion.div
             key={index}

@@ -19,7 +19,8 @@ const CATEGORIES: { key: CategoryKey; label: string }[] = [
   { key: "education",      label: "EDUCATION" },
 ];
 
-// Drop image files into /public/<category>/ — paths below resolve from there.
+// Images live in /public — paths below resolve from there. `image` is optional:
+// a real entry without one is a text-only card; only placeholders show the "?".
 // e.g. public/education/uoft.png  →  src="/education/uoft.png"
 const DATA: Record<CategoryKey, ExperienceItem[]> = {
   work: [
@@ -28,10 +29,10 @@ const DATA: Record<CategoryKey, ExperienceItem[]> = {
   ],
   awards: [
     { title: "School Captain",                  year: "2024-2025", image: "/awards/school-captain.JPG" },
-    { title: "Design & Technology Scholarship", year: "2023-2025", image: "/awards/dt-scholarship.png" },
+    { title: "Design & Technology Scholarship", year: "2023-2025" },
   ],
   qualifications: [
-    { title: "ILM Level 3 Leadership Qualification", year: "2024", image: "/qualifications/ilm.png" },
+    { title: "ILM Level 3 Leadership Qualification", year: "2024", image: "/awards/ilm.png" },
     { title: "Coming Soon", isPlaceholder: true },
   ],
   education: [
@@ -178,7 +179,7 @@ export default function Experience({ direction = "bottom-left" }: { direction?: 
                     />
                     <div className="absolute inset-0 bg-[var(--red)] opacity-15 mix-blend-multiply group-hover:opacity-0 transition-opacity duration-500" />
                   </div>
-                ) : (
+                ) : item.isPlaceholder && (
                   <div
                     className="w-full h-40 border-b-4 border-[var(--red)] flex items-center justify-center"
                     style={{ background: 'color-mix(in srgb, var(--red) 4%, #000)' }}
@@ -193,7 +194,7 @@ export default function Experience({ direction = "bottom-left" }: { direction?: 
                   </div>
                 )}
 
-                <div className="relative z-10 p-5 flex flex-col flex-grow items-center text-center">
+                <div className="relative z-10 p-5 flex flex-col flex-grow items-center justify-center text-center">
                   <h3 style={{
                     fontFamily: 'var(--font-oswald)',
                     fontWeight: 800,
