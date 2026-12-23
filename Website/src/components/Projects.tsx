@@ -61,7 +61,9 @@ export default function Projects({ direction = "bottom-left" }: { direction?: st
                 <img
                   src={project.image}
                   alt={project.title}
-                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
+                  className={`w-full h-full object-center group-hover:scale-105 transition-transform duration-700 ease-out ${
+                    'imageFit' in project && project.imageFit === "contain" ? "object-contain p-3" : "object-cover"
+                  }`}
                 />
                 <div className="absolute inset-0 bg-[var(--red)] opacity-20 mix-blend-multiply group-hover:opacity-0 transition-opacity duration-500" />
               </div>

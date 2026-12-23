@@ -72,7 +72,7 @@ The git repo root is one level up; the app lives in `Website/` (run npm commands
 
 ## Content
 
-- `content/projects.json` — array of `{ title, description, tech[], link, image }`. `image` is a `/public` path or a full URL (e.g. GitHub's Open Graph image); `link` is the VIEW REPO button.
+- `content/projects.json` — array of `{ title, description, tech[], link, image }`. `image` is a `/public` path or a full URL (e.g. GitHub's Open Graph image); `link` is the VIEW REPO button. Images are cropped to fill the card; add `"imageFit": "contain"` for logos that must show whole.
 - **Adding a project = edit this JSON only.** No code changes needed; optionally give new tech a tilt in `TECH_ROTATIONS` (`Projects.tsx`).
 - **Adding experience = one line in `DATA`** (`Experience.tsx`), plus an image in `public/` if it has one.
 - Image paths are case-sensitive on the live site (Linux) but not on macOS, so match the filename exactly, including the extension (`school-captain.JPG`). A wrong path doesn't fail the build; check the image shows.

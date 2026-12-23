@@ -12,5 +12,13 @@
     "tech": ["Python", "Astropy", "Pandas", "Streamlit", "Plotly"],
     "link": "https://github.com/Charlie-Neale/Rubin-redshift-anomalie-detector",
     "image": "/projects/rubin-redshift.png"
+  },
+  {
+    "title": "Family Feud",
+    "description": "A desktop version of the game show, built in a team of five with Clean Architecture. I built the guess input, which checks each answer against the board.",
+    "tech": ["Java", "Swing", "MongoDB", "Maven"],
+    "link": "https://github.com/Charlie-Neale/CSC207-Team-Project",
+    "image": "/projects/family-feud.png",
+    "imageFit": "contain"
   }
 ]
